@@ -27,7 +27,7 @@ set_target_properties(appcursor_qml PROPERTIES
     MACOSX_BUNDLE_BUNDLE_VERSION ${PROJECT_VERSION}
     MACOSX_BUNDLE_SHORT_VERSION_STRING ${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}
     MACOSX_BUNDLE TRUE
-    WIN32_EXECUTABLE TRUE
+    # WIN32_EXECUTABLE TRUE #被设置成 WIN32_EXECUTABLE TRUE，也就是 Windows GUI 子系统进程，没有控制台句柄。QML 的 console.log/qDebug 默认写到 stderr/调试输出：Qt Creator 会捕捉调试输出并显示在 “Application Output”，但 VS Code 目前的运行/调试配置没接这路输出，所以看不到。
 )
 
 target_link_libraries(appcursor_qml
